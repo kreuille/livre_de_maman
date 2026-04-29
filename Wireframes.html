@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wireframes — Le Livre de Maman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Architects+Daughter&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --paper:#f6f1e8;
+    --paper-2:#efe7d6;
+    --ink:#2b1d0e;
+    --ink-soft:#5a4732;
+    --rule:#2b1d0e;
+    --accent:#b8651f;
+    --accent-soft:#d99b5a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:'Kalam',sans-serif;}
+  body{
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184,101,31,0.05), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(184,101,31,0.04), transparent 40%);
+  }
+  .hand-title{font-family:'Caveat',cursive;font-weight:700;}
+  .hand{font-family:'Kalam',sans-serif;}
+  .hand-arch{font-family:'Architects Daughter',cursive;}
+  .scribble{ text-decoration: underline wavy rgba(43,29,14,0.35); text-underline-offset:6px; }
+  .ink-border{ border:1.5px solid var(--ink); border-radius:18px; }
+  .ink-border-thick{ border:2.5px solid var(--ink); border-radius:22px; }
+  .ink-border-dashed{ border:1.5px dashed var(--ink); border-radius:18px; }
+  .ink-border-dotted{ border:1.5px dotted var(--ink); border-radius:18px; }
+  .placeholder-img{
+    background-image: repeating-linear-gradient(135deg, rgba(43,29,14,0.18) 0 1px, transparent 1px 12px);
+    border:1.5px solid var(--ink);
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Architects Daughter',cursive;
+    color:var(--ink-soft);
+    text-align:center;
+    padding:8px;
+  }
+  .accent-fill{ background:rgba(184,101,31,0.12); }
+  .accent-strong{ background:rgba(184,101,31,0.28); }
+  .ink-fill{ background:rgba(43,29,14,0.08); }
+  .scroll-host{ overflow-y:auto; overflow-x:hidden; height:100%; padding:24px; }
+  .frame-shell{
+    background:var(--paper);
+    border:2px solid var(--ink);
+    border-radius:30px;
+    box-shadow: 6px 6px 0 rgba(43,29,14,0.12);
+    overflow:hidden;
+    position:relative;
+    height:100%;
+  }
+  .tab-btn{
+    font-family:'Caveat',cursive;
+    font-size:22px;
+    padding:6px 18px;
+    border:1.5px solid var(--ink);
+    border-radius:999px;
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    transition:all 0.18s ease;
+  }
+  .tab-btn:hover{ background:rgba(43,29,14,0.06); }
+  .tab-btn.active{ background:var(--ink); color:var(--paper); }
+  .arrow-tag{
+    font-family:'Architects Daughter',cursive;
+    color:var(--accent);
+    font-size:13px;
+    line-height:1.2;
+  }
+  .pin-note{
+    background:#fff8d6;
+    border:1px solid rgba(43,29,14,0.4);
+    box-shadow: 2px 3px 0 rgba(43,29,14,0.18);
+    padding:10px 14px;
+    transform:rotate(-1.5deg);
+    font-family:'Architects Daughter',cursive;
+    font-size:13px;
+    color:var(--ink);
+    border-radius:4px;
+  }
+  .stamp{
+    font-family:'Caveat',cursive;
+    border:2px solid var(--accent);
+    color:var(--accent);
+    padding:4px 14px;
+    border-radius:8px;
+    transform:rotate(-4deg);
+    font-size:18px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    display:inline-block;
+  }
+  .scroll-host::-webkit-scrollbar{ width:8px; }
+  .scroll-host::-webkit-scrollbar-thumb{ background:rgba(43,29,14,0.25); border-radius:8px; }
+  .squiggle{
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8'><path d='M0 4 Q 5 0, 10 4 T 20 4 T 30 4 T 40 4 T 50 4 T 60 4 T 70 4 T 80 4 T 90 4 T 100 4' fill='none' stroke='%232b1d0e' stroke-width='1.2'/></svg>");
+    background-repeat:repeat-x;
+    background-size: 80px 8px;
+    height:8px;
+  }
+  .x-mark::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image: linear-gradient(to top right, transparent calc(50% - 0.8px), var(--ink) 50%, transparent calc(50% + 0.8px)),
+                      linear-gradient(to top left, transparent calc(50% - 0.8px), var(--ink) 50%, transparent calc(50% + 0.8px));
+    pointer-events:none;
+    opacity:0.7;
+  }
+  .flow-arrow{
+    width:30px; height:2px; background:var(--ink); position:relative;
+  }
+  .flow-arrow::after{
+    content:''; position:absolute; right:-1px; top:-4px;
+    border-left:8px solid var(--ink); border-top:5px solid transparent; border-bottom:5px solid transparent;
+  }
+  .legend-dot{ width:14px; height:14px; border-radius:50%; display:inline-block; border:1.5px solid var(--ink); }
+  .meta-bar{
+    position:absolute; top:0; left:0; right:0;
+    background:var(--paper-2);
+    border-bottom:1.5px dashed var(--ink);
+    padding:8px 16px;
+    font-family:'Architects Daughter',cursive;
+    font-size:12px;
+    display:flex; justify-content:space-between; align-items:center;
+    color:var(--ink-soft);
+    z-index:5;
+  }
+  .meta-bar + .scroll-host{ padding-top:48px; }
+  /* mobile preview frame */
+  .phone{
+    width:300px; max-width:100%; aspect-ratio: 9/19;
+    margin:0 auto;
+    border:2.5px solid var(--ink);
+    border-radius:36px;
+    background:var(--paper);
+    padding:14px 12px;
+    overflow-y:auto;
+    box-shadow: 5px 5px 0 rgba(43,29,14,0.12);
+    position:relative;
+  }
+  .phone::before{
+    content:''; position:absolute; top:8px; left:50%; transform:translateX(-50%);
+    width:60px; height:5px; border-radius:5px; background:var(--ink);
+  }
+  .phone::-webkit-scrollbar{ display:none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="wf-shared.jsx"></script>
+<script type="text/babel" src="wf-direction-a.jsx"></script>
+<script type="text/babel" src="wf-direction-b.jsx"></script>
+<script type="text/babel" src="wf-direction-c.jsx"></script>
+<script type="text/babel" src="wireframes-app.jsx"></script>
+</body>
+</html>
